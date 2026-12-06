@@ -49,7 +49,7 @@ export const ProfilePage: React.FC = () => {
   return (
     <div className="max-w-4xl mx-auto space-y-6">
       <div>
-        <h1 className="text-xl font-bold text-slate-900 tracking-tight">Mi Perfil</h1>
+        <h1 className="text-xl font-bold text-white tracking-tight">Mi Perfil</h1>
         <p className="text-xs text-slate-500 mt-0.5">
           Gestion de informacion personal y preferencias de seguridad
         </p>

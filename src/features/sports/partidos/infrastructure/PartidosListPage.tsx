@@ -65,7 +65,7 @@ export const PartidosListPage: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-xl font-bold text-slate-900 flex items-center gap-2">
+          <h1 className="text-xl font-bold text-white flex items-center gap-2">
             <Trophy className="w-5 h-5 text-indigo-600" /> Gestión de Partidos (HU-GC-06 / 07)
           </h1>
           <p className="text-xs text-slate-500 mt-1">Programación de encuentros, marcadores en vivo y liquidación.</p>

@@ -58,7 +58,7 @@ export const AficionadoProfilePage: React.FC = () => {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-bold text-slate-900 flex items-center gap-2">
+        <h1 className="text-xl font-bold text-white flex items-center gap-2">
           <UserCheck className="w-5 h-5 text-indigo-600" /> Perfil del Aficionado (HU-GC-10)
         </h1>
         <p className="text-xs text-slate-500 mt-1">
