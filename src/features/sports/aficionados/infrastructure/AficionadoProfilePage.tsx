@@ -18,15 +18,17 @@ export const AficionadoProfilePage: React.FC = () => {
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
 
-  const aficionadoId = 1;
+  const [aficionadoId, setAficionadoId] = useState<number | null>(null);
 
   const loadData = async () => {
     setLoading(true);
     setError(null);
     try {
+      const perfilId = await aficionadosService.getMiPerfilId();
+      setAficionadoId(perfilId);
       const [m, ef, cm, equiposActivos] = await Promise.all([
-        aficionadosService.getMetodosPago(aficionadoId),
-        aficionadosService.getEquiposFavoritos(aficionadoId),
+        perfilId === null ? [] : aficionadosService.getMetodosPago(perfilId),
+        perfilId === null ? [] : aficionadosService.getEquiposFavoritos(perfilId),
         stubsService.getMetodosPago(),
         equiposService.listarActivos(),
       ]);
@@ -66,6 +68,13 @@ export const AficionadoProfilePage: React.FC = () => {
 
       <ErrorBanner message={error} onClose={() => setError(null)} />
 
+      {!loading && !error && aficionadoId === null && (
+        <p className="rounded-lg border border-indigo-100 bg-indigo-50 p-3 text-xs text-indigo-700">
+          Aún no tienes perfil de hincha. Se creará automáticamente al agregar un equipo favorito o un método de
+          pago, y con él podrás usar el chat.
+        </p>
+      )}
+
       {loading ? (
         <div className="text-center py-12 text-slate-400 text-xs">Cargando perfil de aficionado...</div>
       ) : (
@@ -74,7 +83,10 @@ export const AficionadoProfilePage: React.FC = () => {
             metodos={metodos}
             catalogo={catalogoMetodos}
             onAgregar={(idMetodoPago, referencia) =>
-              ejecutar(() => aficionadosService.asociarMetodoPago({ id_aficionado: aficionadoId, id_metodo_pago: idMetodoPago, referencia }).then(() => undefined))
+              ejecutar(async () => {
+                const id = await aficionadosService.asegurarMiPerfil();
+                await aficionadosService.asociarMetodoPago({ id_aficionado: id, id_metodo_pago: idMetodoPago, referencia });
+              })
             }
             onEliminar={(id) => ejecutar(() => aficionadosService.eliminarMetodoPago(id))}
           />
@@ -82,9 +94,14 @@ export const AficionadoProfilePage: React.FC = () => {
             equiposFavoritos={equiposFavs}
             todosEquipos={todosEquipos}
             onVincular={(equipoId) =>
-              ejecutar(() => aficionadosService.vincularEquipoFavorito({ id_aficionado: aficionadoId, id_equipo: equipoId }).then(() => undefined))
+              ejecutar(async () => {
+                const id = await aficionadosService.asegurarMiPerfil();
+                await aficionadosService.vincularEquipoFavorito({ id_aficionado: id, id_equipo: equipoId });
+              })
             }
-            onDesvincular={(equipoId) => ejecutar(() => aficionadosService.desvincularEquipoFavorito(aficionadoId, equipoId))}
+            onDesvincular={(equipoId) => ejecutar(async () => {
+                if (aficionadoId !== null) await aficionadosService.desvincularEquipoFavorito(aficionadoId, equipoId);
+              })}
           />
         </div>
       )}

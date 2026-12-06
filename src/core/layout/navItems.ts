@@ -13,6 +13,7 @@ import {
   Award,
   Building2,
   UserRound,
+  MessageCircle,
   Dumbbell,
   CircleDot,
   CreditCard,
@@ -46,6 +47,12 @@ export const NAV_ITEMS = [
       { to: '/sports/apuestas', label: 'Apuestas Deportivas', icon: Coins },
       { to: '/sports/aficionado', label: 'Perfil Aficionado', icon: UserCheck },
       { to: '/sports/metodos-pago', label: 'Metodos de Pago', icon: CreditCard },
+    ],
+  },
+  {
+    group: 'Comunidad',
+    items: [
+      { to: '/sports/chat', label: 'Chat de hinchas', icon: MessageCircle },
     ],
   },
   {

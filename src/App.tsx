@@ -28,6 +28,7 @@ import { EscenariosListPage } from './features/sports/escenarios/infrastructure/
 import { EscenarioDetallePage } from './features/sports/escenarios/infrastructure/EscenarioDetallePage';
 import { TorneosListPage } from './features/sports/torneos/infrastructure/TorneosListPage';
 import { TorneoGestionPage } from './features/sports/torneos/infrastructure/TorneoGestionPage';
+import { ChatPage } from './features/sports/chat/infrastructure/ChatPage';
 import { DeportesListPage } from './features/sports/deportes/infrastructure/DeportesListPage';
 import { PelotasListPage } from './features/sports/pelotas/infrastructure/PelotasListPage';
 import { MetodosPagoListPage } from './features/sports/metodos-pago/infrastructure/MetodosPagoListPage';
@@ -76,6 +77,9 @@ export const App: React.FC = () => (
               <Route path="/sports/escenarios/:escenarioId" element={<EscenarioDetallePage />} />
               <Route path="/sports/torneos" element={<TorneosListPage />} />
               <Route path="/sports/torneos/:torneoId" element={<TorneoGestionPage />} />
+
+              {/* Comunidad - Chat de hinchas (HU-GH-01) */}
+              <Route path="/sports/chat" element={<ChatPage />} />
               <Route path="/sports/deportes" element={<DeportesListPage />} />
               <Route path="/sports/pelotas" element={<PelotasListPage />} />
               <Route path="/sports/metodos-pago" element={<MetodosPagoListPage />} />
