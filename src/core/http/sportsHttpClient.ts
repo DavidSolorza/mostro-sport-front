@@ -78,7 +78,8 @@ class SportsHttpClient {
     try {
       return JSON.parse(text);
     } catch {
-      return { message: text };
+      // Respuesta que no es JSON (p. ej. una página HTML de error): se usa el mensaje genérico.
+      return null;
     }
   }
 }

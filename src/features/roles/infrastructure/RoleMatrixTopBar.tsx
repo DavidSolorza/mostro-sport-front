@@ -32,7 +32,7 @@ export const RoleMatrixTopBar: React.FC<RoleMatrixTopBarProps> = ({
     <div className="space-y-4">
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
-          <h1 className="text-xl font-bold text-slate-900 tracking-tight">Asignar Permisos a Roles</h1>
+          <h1 className="text-xl font-bold text-white tracking-tight">Asignar Permisos a Roles</h1>
           <p className="text-xs text-slate-500 mt-0.5">
             Administra de manera centralizada los permisos que puede ejecutar cada rol del sistema.
           </p>

@@ -61,7 +61,7 @@ export const ApuestasPage: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-xl font-bold text-slate-900 flex items-center gap-2">
+          <h1 className="text-xl font-bold text-white flex items-center gap-2">
             <Coins className="w-5 h-5 text-indigo-600" /> Apuestas Deportivas (HU-GC-11)
           </h1>
           <p className="text-xs text-slate-500 mt-1">

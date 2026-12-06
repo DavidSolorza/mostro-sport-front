@@ -76,7 +76,7 @@ export const EscenarioDetallePage: React.FC = () => {
       <SuccessBanner message={notice} onClose={() => setNotice(null)} />
 
       <div className="flex items-center justify-between">
-        <h2 className="text-sm font-bold text-slate-900">Subescenarios</h2>
+        <h2 className="text-sm font-bold text-white">Subescenarios</h2>
         <button
           type="button"
           onClick={() => setModalOpen(true)}
@@ -101,7 +101,7 @@ export const EscenarioDetallePage: React.FC = () => {
         ]}
       />
 
-      <h2 className="text-sm font-bold text-slate-900 pt-2">Torneos que lo utilizan</h2>
+      <h2 className="text-sm font-bold text-white pt-2">Torneos que lo utilizan</h2>
       {torneos.length === 0 ? (
         <p className="text-xs text-slate-500 italic">Ningun torneo tiene asignado este escenario.</p>
       ) : (

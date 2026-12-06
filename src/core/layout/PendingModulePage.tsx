@@ -10,7 +10,7 @@ export const PendingModulePage: React.FC<PendingModulePageProps> = ({ title }) =
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-slate-200">
         <div>
-          <h1 className="text-xl font-bold text-slate-900 tracking-tight">{title}</h1>
+          <h1 className="text-xl font-bold text-white tracking-tight">{title}</h1>
           <p className="text-xs text-slate-500 mt-0.5">
             Modulo de gestion y administracion de datos institucionales.
           </p>
