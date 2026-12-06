@@ -25,7 +25,7 @@ export const VerifyTwoFactorPage: React.FC = () => {
     setLoading(true);
     try {
       await completeTwoFactorChallenge(code.trim());
-      navigate('/admin/users');
+      navigate('/sports/torneos');
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : 'Codigo 2FA invalido o expirado.');
     } finally {
@@ -39,16 +39,16 @@ export const VerifyTwoFactorPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-950 px-4 py-12">
-      <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-2xl border border-slate-200">
+    <div className="min-h-screen flex items-center justify-center bg-[#060b16] px-4 py-12">
+      <div className="w-full max-w-md rounded-2xl bg-slate-900/90 backdrop-blur-xl p-8 shadow-2xl border border-slate-800">
         <div className="flex flex-col items-center text-center mb-6">
-          <div className="p-3 rounded-xl bg-indigo-600 text-white mb-3 shadow-sm">
+          <div className="p-3 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 text-slate-950 mb-3 shadow-lg shadow-cyan-500/20">
             <ShieldCheck className="h-6 w-6" />
           </div>
-          <h1 className="text-xl font-bold text-slate-900 tracking-tight">Verificacion de Identidad</h1>
-          <p className="text-xs text-slate-500 mt-1 leading-relaxed">
+          <h1 className="text-xl font-bold text-white tracking-tight">Verificacion de Identidad</h1>
+          <p className="text-xs text-slate-400 mt-1 leading-relaxed">
             Hemos enviado un codigo temporal de seguridad a{' '}
-            <span className="font-semibold text-slate-800">{pendingTwoFactorEmail}</span>.
+            <span className="font-semibold text-cyan-300">{pendingTwoFactorEmail}</span>.
           </p>
         </div>
 

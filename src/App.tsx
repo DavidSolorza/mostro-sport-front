@@ -28,6 +28,9 @@ import { EscenariosListPage } from './features/sports/escenarios/infrastructure/
 import { EscenarioDetallePage } from './features/sports/escenarios/infrastructure/EscenarioDetallePage';
 import { TorneosListPage } from './features/sports/torneos/infrastructure/TorneosListPage';
 import { TorneoGestionPage } from './features/sports/torneos/infrastructure/TorneoGestionPage';
+import { DeportesListPage } from './features/sports/deportes/infrastructure/DeportesListPage';
+import { PelotasListPage } from './features/sports/pelotas/infrastructure/PelotasListPage';
+import { MetodosPagoListPage } from './features/sports/metodos-pago/infrastructure/MetodosPagoListPage';
 import { ENV_CONFIG } from './core/config/env';
 import { GoogleOAuthProvider } from '@react-oauth/google';
 
@@ -73,6 +76,9 @@ export const App: React.FC = () => (
               <Route path="/sports/escenarios/:escenarioId" element={<EscenarioDetallePage />} />
               <Route path="/sports/torneos" element={<TorneosListPage />} />
               <Route path="/sports/torneos/:torneoId" element={<TorneoGestionPage />} />
+              <Route path="/sports/deportes" element={<DeportesListPage />} />
+              <Route path="/sports/pelotas" element={<PelotasListPage />} />
+              <Route path="/sports/metodos-pago" element={<MetodosPagoListPage />} />
             </Route>
           </Route>
 

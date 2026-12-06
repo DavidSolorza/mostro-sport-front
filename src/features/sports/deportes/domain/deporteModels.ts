@@ -5,3 +5,14 @@ export interface Deporte {
   deportePadreId?: number | null;
   activo?: boolean;
 }
+
+export interface CreateDeporteDto {
+  nombre: string;
+  descripcion?: string;
+  deportePadreId?: number;
+}
+
+export interface DeporteFiltros {
+  nombre?: string;
+  activo?: '' | 'true' | 'false';
+}

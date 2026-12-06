@@ -106,7 +106,7 @@ export const TorneosListPage: React.FC = () => {
         <select
           value={estado}
           onChange={(e) => setEstado(e.target.value as EstadoTorneo | '')}
-          className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs focus:border-indigo-600 focus:outline-none"
+          className="rounded-xl border border-slate-700/80 bg-slate-950/70 px-3 py-2 text-xs text-slate-100 focus:border-cyan-400 focus:outline-none"
         >
           <option value="">Todos los estados</option>
           {ESTADOS_TORNEO.map((s) => (
@@ -118,7 +118,7 @@ export const TorneosListPage: React.FC = () => {
         <select
           value={deporteId}
           onChange={(e) => setDeporteId(e.target.value ? Number(e.target.value) : '')}
-          className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs focus:border-indigo-600 focus:outline-none"
+          className="rounded-xl border border-slate-700/80 bg-slate-950/70 px-3 py-2 text-xs text-slate-100 focus:border-cyan-400 focus:outline-none"
         >
           <option value="">Todos los deportes</option>
           {deportes.map((d) => (
@@ -143,7 +143,7 @@ export const TorneosListPage: React.FC = () => {
             header: 'Torneo',
             cell: (t) => (
               <div>
-                <p className="font-semibold text-slate-900">{t.nombre}</p>
+                <p className="font-semibold text-white">{t.nombre}</p>
                 <p className="text-[11px] text-slate-400">ID: {t.id}</p>
               </div>
             ),
