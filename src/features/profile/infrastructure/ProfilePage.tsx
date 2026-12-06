@@ -12,35 +12,68 @@ export const ProfilePage: React.FC = () => {
   const [birthDate, setBirthDate] = useState<string>('');
   const [photoUrl, setPhotoUrl] = useState<string>('');
   const [saving, setSaving] = useState<boolean>(false);
+  const [loadingProfile, setLoadingProfile] = useState<boolean>(true);
+  const [profileLoadError, setProfileLoadError] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<string | null>(null);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const userId = session?.userId || 1;
 
   useEffect(() => {
+    let cancelled = false;
+
     const fetchProfile = async () => {
-      const data = await profileApiService.getProfile(userId);
-      if (data) {
+      setLoadingProfile(true);
+      setProfileLoadError(null);
+      setErrorMessage(null);
+      setProfile(null);
+      setPhone('');
+      setBirthDate('');
+      setPhotoUrl('');
+
+      try {
+        const data = await profileApiService.getProfile(userId);
+        if (cancelled) return;
+
         setProfile(data);
-        setPhone(data.phone || '');
-        setBirthDate(data.birthDate || '');
-        setPhotoUrl(data.photoUrl || '');
+        if (data) {
+          setPhone(data.phone || '');
+          setBirthDate(data.birthDate || '');
+          setPhotoUrl(data.photoUrl || '');
+        }
+      } catch (error) {
+        if (cancelled) return;
+        const message = error instanceof Error ? error.message : 'No se pudo cargar el perfil.';
+        setProfileLoadError(message);
+        setErrorMessage(message);
+      } finally {
+        if (!cancelled) setLoadingProfile(false);
       }
     };
-    fetchProfile();
+
+    void fetchProfile();
+    return () => {
+      cancelled = true;
+    };
   }, [userId]);
 
   const handleSubmit = async (e: React.FormEvent): Promise<void> => {
     e.preventDefault();
+    if (saving || loadingProfile || profileLoadError) return;
+
     setSaving(true);
     setFeedback(null);
+    setErrorMessage(null);
     try {
       const updated = await profileApiService.saveProfile(
         userId,
         { phone, birthDate, photoUrl },
-        Boolean(profile)
+        profile !== null
       );
       setProfile(updated);
       setFeedback('Perfil actualizado exitosamente.');
+    } catch (error) {
+      setErrorMessage(error instanceof Error ? error.message : 'No se pudo guardar el perfil.');
     } finally {
       setSaving(false);
     }
@@ -61,6 +94,12 @@ export const ProfilePage: React.FC = () => {
         </div>
       )}
 
+      {errorMessage && (
+        <div role="alert" className="rounded-xl bg-red-50 border border-red-200 p-3 text-xs font-medium text-red-800">
+          {errorMessage}
+        </div>
+      )}
+
       <ProfilePersonalInfoCard
         email={session?.email || ''}
         name={session?.name || session?.email?.split('@')[0] || ''}
@@ -68,6 +107,8 @@ export const ProfilePage: React.FC = () => {
         birthDate={birthDate}
         photoUrl={photoUrl}
         saving={saving}
+        loadingProfile={loadingProfile}
+        profileLoadError={profileLoadError}
         onPhoneChange={setPhone}
         onBirthDateChange={setBirthDate}
         onPhotoUrlChange={setPhotoUrl}

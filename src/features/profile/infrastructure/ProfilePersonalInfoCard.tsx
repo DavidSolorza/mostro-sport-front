@@ -9,6 +9,8 @@ interface ProfilePersonalInfoCardProps {
   birthDate: string;
   photoUrl: string;
   saving: boolean;
+  loadingProfile: boolean;
+  profileLoadError: string | null;
   onPhoneChange: (val: string) => void;
   onBirthDateChange: (val: string) => void;
   onPhotoUrlChange: (val: string) => void;
@@ -23,6 +25,8 @@ export const ProfilePersonalInfoCard: React.FC<ProfilePersonalInfoCardProps> = (
   birthDate,
   photoUrl,
   saving,
+  loadingProfile,
+  profileLoadError,
   onPhoneChange,
   onBirthDateChange,
   onPhotoUrlChange,
@@ -94,11 +98,13 @@ export const ProfilePersonalInfoCard: React.FC<ProfilePersonalInfoCardProps> = (
         <div className="flex justify-end pt-2">
           <button
             type="submit"
-            disabled={saving}
+            disabled={saving || loadingProfile || Boolean(profileLoadError)}
             className="flex items-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-indigo-700 disabled:opacity-50"
           >
             <Save className="h-3.5 w-3.5" />
-            <span>{saving ? 'Guardando...' : 'Guardar Informacion'}</span>
+            <span>
+              {loadingProfile ? 'Cargando perfil...' : saving ? 'Guardando...' : 'Guardar Informacion'}
+            </span>
           </button>
         </div>
       </form>
