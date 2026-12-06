@@ -28,6 +28,7 @@ import { EscenariosListPage } from './features/sports/escenarios/infrastructure/
 import { EscenarioDetallePage } from './features/sports/escenarios/infrastructure/EscenarioDetallePage';
 import { TorneosListPage } from './features/sports/torneos/infrastructure/TorneosListPage';
 import { TorneoGestionPage } from './features/sports/torneos/infrastructure/TorneoGestionPage';
+import { ChatPage } from './features/sports/chat/infrastructure/ChatPage';
 import { ENV_CONFIG } from './core/config/env';
 import { GoogleOAuthProvider } from '@react-oauth/google';
 
@@ -73,6 +74,9 @@ export const App: React.FC = () => (
               <Route path="/sports/escenarios/:escenarioId" element={<EscenarioDetallePage />} />
               <Route path="/sports/torneos" element={<TorneosListPage />} />
               <Route path="/sports/torneos/:torneoId" element={<TorneoGestionPage />} />
+
+              {/* Comunidad - Chat de hinchas (HU-GH-01) */}
+              <Route path="/sports/chat" element={<ChatPage />} />
             </Route>
           </Route>
 

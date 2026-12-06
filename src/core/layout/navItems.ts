@@ -13,6 +13,7 @@ import {
   Award,
   Building2,
   UserRound,
+  MessageCircle,
 } from 'lucide-react';
 
 export const NAV_ITEMS = [
@@ -35,6 +36,12 @@ export const NAV_ITEMS = [
       { to: '/sports/equipos', label: 'Equipos', icon: Users },
       { to: '/sports/jugadores', label: 'Jugadores', icon: UserRound },
       { to: '/sports/escenarios', label: 'Escenarios', icon: Building2 },
+    ],
+  },
+  {
+    group: 'Comunidad',
+    items: [
+      { to: '/sports/chat', label: 'Chat de hinchas', icon: MessageCircle },
     ],
   },
   {

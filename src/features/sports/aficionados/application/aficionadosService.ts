@@ -1,5 +1,7 @@
+import { httpClient } from '../../../../core/http/httpClient';
 import { sportsHttpClient } from '../../../../core/http/sportsHttpClient';
-import { Aficionado, MetodoPagoAficionado, AficionadoEquipo } from '../domain/aficionadoModels';
+import { HttpError } from '../../../../core/errors/HttpError';
+import { MetodoPagoAficionado, AficionadoEquipo } from '../domain/aficionadoModels';
 
 interface MetodoRaw extends Partial<MetodoPagoAficionado> {
   id?: number;
@@ -34,13 +36,39 @@ const normalizarFav = (r: EquipoFavRaw): AficionadoEquipo => ({
   },
 });
 
+/** Usuario autenticado según ms_security. */
+interface UsuarioActual {
+  id: number;
+  name: string;
+}
+
+/** Id del perfil de hincha del usuario, o null si aún no tiene. */
+const buscarPerfilId = async (usuarioId: number): Promise<number | null> => {
+  try {
+    const perfil = await sportsHttpClient.get<{ id: number }>(`/aficionados/usuario/${usuarioId}`);
+    return Number(perfil.id);
+  } catch (err) {
+    if (err instanceof HttpError && err.status === 404) return null;
+    throw err;
+  }
+};
+
 export const aficionadosService = {
-  async getAficionadoByUsuarioId(usuarioId: number): Promise<Aficionado> {
-    return sportsHttpClient.get<Aficionado>(`/aficionados/usuario/${usuarioId}`);
+  async getMiPerfilId(): Promise<number | null> {
+    const usuario = await httpClient.get<UsuarioActual>('/auth/me');
+    return buscarPerfilId(usuario.id);
   },
 
-  async registrarAficionado(dto: { usuario_id: number; nombre: string; apellido?: string; telefono?: string }): Promise<Aficionado> {
-    return sportsHttpClient.post<Aficionado>('/aficionados', dto);
+  /** Devuelve el perfil del usuario autenticado; si no existe, lo crea con su nombre. */
+  async asegurarMiPerfil(): Promise<number> {
+    const usuario = await httpClient.get<UsuarioActual>('/auth/me');
+    const existente = await buscarPerfilId(usuario.id);
+    if (existente !== null) return existente;
+    const creado = await sportsHttpClient.post<{ id: number }>('/aficionados', {
+      usuarioId: usuario.id,
+      nombre: usuario.name,
+    });
+    return Number(creado.id);
   },
 
   async getMetodosPago(aficionadoId: number): Promise<MetodoPagoAficionado[]> {
