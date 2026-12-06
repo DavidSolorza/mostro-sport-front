@@ -1,3 +1,14 @@
+export interface HabilidadCatalogo {
+  id: number;
+  nombre: string;
+  descripcion?: string | null;
+}
+
+export interface CreateHabilidadDto {
+  nombre: string;
+  descripcion?: string;
+}
+
 export interface HabilidadJugador {
   id_jugador: number;
   id_habilidad: number;

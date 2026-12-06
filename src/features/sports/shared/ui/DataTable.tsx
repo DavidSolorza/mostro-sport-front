@@ -11,6 +11,8 @@ interface DataTableProps<T> {
   rows: T[];
   rowKey: (row: T) => string | number;
   actions?: (row: T) => React.ReactNode;
+  selectedKey?: string | number | null;
+  onRowClick?: (row: T) => void;
   loading?: boolean;
   emptyIcon: React.ElementType;
   emptyTitle: string;
@@ -22,6 +24,8 @@ export const DataTable = <T,>({
   rows,
   rowKey,
   actions,
+  selectedKey,
+  onRowClick,
   loading = false,
   emptyIcon: EmptyIcon,
   emptyTitle,
@@ -29,7 +33,7 @@ export const DataTable = <T,>({
 }: DataTableProps<T>): React.ReactElement => {
   if (loading && rows.length === 0) {
     return (
-      <div className="bg-white rounded-xl border border-slate-200 p-12 text-center shadow-sm text-xs text-slate-400">
+      <div className="bg-slate-900/75 backdrop-blur-md rounded-2xl border border-slate-800/80 p-12 text-center shadow-xl text-xs text-slate-400">
         Cargando...
       </div>
     );
@@ -37,43 +41,55 @@ export const DataTable = <T,>({
 
   if (rows.length === 0) {
     return (
-      <div className="bg-white rounded-xl border border-slate-200 p-12 text-center shadow-sm">
-        <EmptyIcon className="mx-auto h-8 w-8 text-slate-300 mb-3" />
-        <h3 className="text-sm font-semibold text-slate-800">{emptyTitle}</h3>
-        <p className="text-xs text-slate-500 mt-1">{emptyHint}</p>
+      <div className="bg-slate-900/75 backdrop-blur-md rounded-2xl border border-slate-800/80 p-12 text-center shadow-xl">
+        <EmptyIcon className="mx-auto h-8 w-8 text-slate-600 mb-3" />
+        <h3 className="text-sm font-semibold text-slate-200">{emptyTitle}</h3>
+        <p className="text-xs text-slate-400 mt-1">{emptyHint}</p>
       </div>
     );
   }
 
   return (
-    <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+    <div className="bg-slate-900/75 backdrop-blur-md rounded-2xl border border-slate-800/80 shadow-xl overflow-hidden">
       <div className="overflow-x-auto">
         <table className="w-full text-left border-collapse">
           <thead>
-            <tr className="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-700">
+            <tr className="bg-slate-950/60 border-b border-slate-800/80 text-[11px] font-bold uppercase tracking-wider text-slate-400">
               {columns.map((c, i) => (
-                <th key={c.header} className={`py-3 ${i === 0 ? 'px-5' : 'px-4'} ${c.className ?? ''}`}>
+                <th key={c.header} className={`py-3.5 ${i === 0 ? 'px-5' : 'px-4'} ${c.className ?? ''}`}>
                   {c.header}
                 </th>
               ))}
-              {actions && <th className="py-3 px-5 text-right">Acciones</th>}
+              {actions && <th className="py-3.5 px-5 text-right">Acciones</th>}
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-200 text-xs text-slate-800">
-            {rows.map((row) => (
-              <tr key={rowKey(row)} className="hover:bg-slate-50/70 transition-colors">
-                {columns.map((c, i) => (
-                  <td key={c.header} className={`py-3.5 ${i === 0 ? 'px-5' : 'px-4'} ${c.className ?? ''}`}>
-                    {c.cell(row)}
-                  </td>
-                ))}
-                {actions && (
-                  <td className="py-3.5 px-5 text-right">
-                    <div className="flex items-center justify-end gap-1">{actions(row)}</div>
-                  </td>
-                )}
-              </tr>
-            ))}
+          <tbody className="divide-y divide-slate-800/60 text-xs text-slate-200">
+            {rows.map((row) => {
+              const key = rowKey(row);
+              const isSelected = selectedKey !== undefined && selectedKey !== null && selectedKey === key;
+              return (
+                <tr
+                  key={key}
+                  onClick={onRowClick ? () => onRowClick(row) : undefined}
+                  className={`transition-colors ${onRowClick ? 'cursor-pointer' : ''} ${
+                    isSelected
+                      ? 'bg-cyan-500/10 ring-1 ring-inset ring-cyan-400/50'
+                      : 'hover:bg-slate-800/40'
+                  }`}
+                >
+                  {columns.map((c, i) => (
+                    <td key={c.header} className={`py-3.5 ${i === 0 ? 'px-5' : 'px-4'} ${c.className ?? ''}`}>
+                      {c.cell(row)}
+                    </td>
+                  ))}
+                  {actions && (
+                    <td className="py-3.5 px-5 text-right" onClick={(e) => e.stopPropagation()}>
+                      <div className="flex items-center justify-end gap-1">{actions(row)}</div>
+                    </td>
+                  )}
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       </div>

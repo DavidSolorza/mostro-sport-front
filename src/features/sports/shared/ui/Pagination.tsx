@@ -15,16 +15,16 @@ export const Pagination: React.FC<PaginationProps> = ({ page, size, total, onPag
   const lastPage = FIRST_PAGE + Math.ceil(total / size) - 1;
 
   return (
-    <div className="flex items-center justify-between text-xs text-slate-600">
+    <div className="flex items-center justify-between text-xs text-slate-400 px-1">
       <span>
-        {from}-{to} de {total}
+        Mostrando {from}-{to} de {total}
       </span>
       <div className="flex items-center gap-2">
         <button
           type="button"
           disabled={page <= FIRST_PAGE}
           onClick={() => onPageChange(page - 1)}
-          className="rounded-lg border border-slate-300 px-3 py-1.5 font-medium hover:bg-slate-50 disabled:opacity-50"
+          className="rounded-xl border border-slate-700 bg-slate-900/80 px-3 py-1.5 font-medium text-slate-300 hover:bg-slate-800 disabled:opacity-40"
         >
           Anterior
         </button>
@@ -32,7 +32,7 @@ export const Pagination: React.FC<PaginationProps> = ({ page, size, total, onPag
           type="button"
           disabled={page >= lastPage}
           onClick={() => onPageChange(page + 1)}
-          className="rounded-lg border border-slate-300 px-3 py-1.5 font-medium hover:bg-slate-50 disabled:opacity-50"
+          className="rounded-xl border border-slate-700 bg-slate-900/80 px-3 py-1.5 font-medium text-slate-300 hover:bg-slate-800 disabled:opacity-40"
         >
           Siguiente
         </button>

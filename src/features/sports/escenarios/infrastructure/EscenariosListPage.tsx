@@ -94,13 +94,13 @@ export const EscenariosListPage: React.FC = () => {
         <select
           value={estado}
           onChange={(e) => setEstado(e.target.value as '' | 'true' | 'false')}
-          className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs focus:border-indigo-600 focus:outline-none"
+          className="rounded-xl border border-slate-700/80 bg-slate-950/70 px-3 py-2 text-xs text-slate-100 focus:border-cyan-400 focus:outline-none"
         >
           <option value="">Todos los estados</option>
           <option value="true">Activos</option>
           <option value="false">Inactivos</option>
         </select>
-        <label className="flex items-center gap-1.5 text-slate-600">
+        <label className="flex items-center gap-1.5 text-slate-300">
           <input type="checkbox" checked={soloRaiz} onChange={(e) => setSoloRaiz(e.target.checked)} />
           Solo complejos (sin subescenarios)
         </label>
@@ -120,7 +120,7 @@ export const EscenariosListPage: React.FC = () => {
             header: 'Escenario',
             cell: (e) => (
               <div>
-                <p className="font-semibold text-slate-900">{e.nombre}</p>
+                <p className="font-semibold text-white">{e.nombre}</p>
                 <p className="text-[11px] text-slate-400">ID: {e.id}</p>
               </div>
             ),
